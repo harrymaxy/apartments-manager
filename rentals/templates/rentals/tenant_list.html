@@ -1,0 +1,35 @@
+{% extends "rentals/base.html" %}
+{% block title %}Tenants - Rent Management{% endblock %}
+{% block content %}
+<h1>Tenants</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>ID Number</th>
+            <th>Phone</th>
+            <th>House</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tenant in tenants %}
+        <tr>
+            <td>{{ tenant.full_name }}</td>
+            <td>{{ tenant.id_number }}</td>
+            <td>{{ tenant.phone|default:"—" }}</td>
+            <td>
+                {% if tenant.house %}
+                    {{ tenant.house.building.name }} - {{ tenant.house.house_number }}
+                {% else %}
+                    <em>Unassigned</em>
+                {% endif %}
+            </td>
+            <td><a href="{% url 'tenant_detail' tenant.pk %}" class="btn">View</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No tenants registered yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

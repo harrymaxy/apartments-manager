@@ -1,0 +1,18 @@
+{% extends "rentals/base.html" %}
+{% block title %}Landlords - Rent Management{% endblock %}
+{% block content %}
+<h1>Landlords</h1>
+<div class="grid">
+    {% for landlord in landlords %}
+    <div class="card">
+        <h3>{{ landlord.name }}</h3>
+        <p>📞 {{ landlord.phone|default:"N/A" }}</p>
+        <p>✉️ {{ landlord.email|default:"N/A" }}</p>
+        <p style="margin-top: 0.5rem; font-weight: 500;">{{ landlord.buildings.count }} building{{ landlord.buildings.count|pluralize }}</p>
+        <a href="{% url 'landlord_detail' landlord.pk %}" class="btn" style="margin-top: 0.5rem;">View Details</a>
+    </div>
+    {% empty %}
+    <p>No landlords registered yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

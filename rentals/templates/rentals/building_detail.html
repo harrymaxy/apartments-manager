@@ -1,0 +1,41 @@
+{% extends "rentals/base.html" %}
+{% block title %}{{ building.name }} - Rent Management{% endblock %}
+{% block content %}
+<h1>{{ building.name }}</h1>
+<div class="card" style="margin-bottom: 2rem;">
+    <p>📍 {{ building.address }}</p>
+    <p>👤 Owner: <a href="{% url 'landlord_detail' building.landlord.pk %}">{{ building.landlord.name }}</a></p>
+</div>
+
+<h2 style="margin-bottom: 1rem;">Houses ({{ building.houses.count }})</h2>
+<table>
+    <thead>
+        <tr>
+            <th>House Number</th>
+            <th>Current Tenant</th>
+            <th>Current Rent</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for house in building.houses.all %}
+        <tr>
+            <td>{{ house.house_number }}</td>
+            <td>
+                {% for tenant in house.tenants.all %}
+                    {{ tenant.full_name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    <em>Vacant</em>
+                {% endfor %}
+            </td>
+            <td>
+                {% with house.rent_records.first as rent %}
+                    {% if rent %}KES {{ rent.amount }}{% else %}<em>Not set</em>{% endif %}
+                {% endwith %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No houses in this building.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
